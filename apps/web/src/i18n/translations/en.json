@@ -126,6 +126,15 @@
     ["variable"],
     " on the server."
   ],
+  "2a6eb0e1f131b05f": [
+    "Install the Kerlov CLI with ",
+    ["install"],
+    ", then run ",
+    ["login"],
+    ", save an API key in Settings, or set ",
+    ["variable"],
+    " on the server."
+  ],
   "a279312cbf1d834e": "Waiting in the original thread",
   "ba8d5d38bac36bdf": "Sent",
   "d9fb5f81e4193e31": "Not sent",

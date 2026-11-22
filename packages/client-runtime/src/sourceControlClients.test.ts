@@ -37,6 +37,10 @@ describe("sourceControlClients.parseChangeRequestUrl", () => {
     });
   });
 
+  it("reads a Kerlov /pull/ redirect as Kerlov's, not as GitHub's /pull/", () => {
+    expect(kindOf("https://kerlov.com/acme/web/pull/7")).toBe("kerlov");
+  });
+
   it("reads a Cursor Origin pull request under Origin's git host, not as GitHub's /pull/", () => {
     for (const url of [
       "https://cursor.com/codebase/Acme.Team/Web-App/pull/42",
@@ -167,6 +171,12 @@ describe("sourceControlClients.isSameChangeRequest", () => {
 });
 
 describe("sourceControlClients.recognizeRemote", () => {
+  it("reads a Kerlov git remote as Kerlov's", () => {
+    expect(sourceControlClients.recognizeRemote("https://git.kerlov.com/acme/web.git")?.kind).toBe(
+      "kerlov",
+    );
+  });
+
   it("reads a remote no host claims as an unknown host, and a local path as no host", () => {
     expect(
       sourceControlClients.recognizeRemote("https://self-hosted.example.test:8443/group/repo.git"),

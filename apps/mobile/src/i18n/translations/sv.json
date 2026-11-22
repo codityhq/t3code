@@ -4565,6 +4565,15 @@
     ["variable"],
     " på servern."
   ],
+  "2a6eb0e1f131b05f": [
+    "Installera Kerlov CLI med ",
+    ["install"],
+    " och kör sedan ",
+    ["login"],
+    ", spara en API-nyckel i Inställningar eller ange ",
+    ["variable"],
+    " på servern."
+  ],
   "a279312cbf1d834e": "Väntar i den ursprungliga tråden",
   "ba8d5d38bac36bdf": "Skickat",
   "d9fb5f81e4193e31": "Inte skickat",

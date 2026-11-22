@@ -145,6 +145,15 @@
     ["variable"],
     " sur le serveur."
   ],
+  "2a6eb0e1f131b05f": [
+    "Installez la CLI Kerlov avec ",
+    ["install"],
+    ", puis exécutez ",
+    ["login"],
+    ", enregistrez une clé d’API dans Paramètres ou définissez ",
+    ["variable"],
+    " sur le serveur."
+  ],
   "a279312cbf1d834e": "En attente dans le fil d'origine",
   "ba8d5d38bac36bdf": "Envoyé",
   "d9fb5f81e4193e31": "Non envoyé",

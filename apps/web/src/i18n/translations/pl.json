@@ -145,6 +145,15 @@
     ["variable"],
     " na serwerze."
   ],
+  "2a6eb0e1f131b05f": [
+    "Zainstaluj CLI Kerlov poleceniem ",
+    ["install"],
+    ", a następnie wykonaj ",
+    ["login"],
+    ", zapisz klucz API w Ustawieniach albo ustaw ",
+    ["variable"],
+    " na serwerze."
+  ],
   "a279312cbf1d834e": "Oczekiwanie w pierwotnym wątku",
   "ba8d5d38bac36bdf": "Wysłano",
   "d9fb5f81e4193e31": "Nie wysłano",

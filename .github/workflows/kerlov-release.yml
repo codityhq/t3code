@@ -243,9 +243,11 @@ jobs:
         run: |
           set -euo pipefail
           # Our lockfile lines pin the versions of our branch point; let pnpm add our package to the tag's own.
+          # Compare with HEAD, not the index: the checkout staged the tag's lockfile, and a regenerated one
+          # equal to the patch's own leaves nothing to commit.
           git checkout "refs/upstream-tags/$TAG^{commit}" -- pnpm-lock.yaml
           vp install --lockfile-only --no-frozen-lockfile
-          if ! git diff --quiet -- pnpm-lock.yaml; then
+          if ! git diff --quiet HEAD -- pnpm-lock.yaml; then
             git commit -q -m "chore: update pnpm-lock.yaml for the Kerlov patch on $TAG" -- pnpm-lock.yaml
           fi
           git log --oneline -n 12

@@ -3,12 +3,12 @@ name: Kerlov release
 # Rebuilds every upstream (pingdotgg/t3code) nightly and stable release tag with
 # this branch's patch stack applied, at the same version and under the same tag,
 # and publishes it here so installs auto-update from this repository. It never
-# builds this repository's own commits. Lives only on the patch branch, which
-# must be the default branch for the schedule to run.
+# builds this repository's own commits. Lives only on the patch branch.
+#
+# Runs only when dispatched by hand (Actions -> Kerlov release -> Run workflow, or
+# `gh workflow run kerlov-release.yml -R codityhq/t3code`), never on a schedule.
 
 on:
-  schedule:
-    - cron: "17 */2 * * *"
   workflow_dispatch:
     inputs:
       tag:
@@ -662,7 +662,7 @@ jobs:
     needs: [resolve, publish]
     if: >-
       ${{ !cancelled() && needs.resolve.result == 'success' &&
-      (github.event_name == 'schedule' || (needs.publish.result == 'success' && needs.resolve.outputs.channel == 'nightly')) }}
+      needs.publish.result == 'success' && needs.resolve.outputs.channel == 'nightly' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -721,7 +721,7 @@ jobs:
           exit 1
 
   # Any failure opens (or comments on) an issue naming the tag. While it is
-  # open, scheduled runs skip that tag; close it to retry.
+  # open, runs without a tag input skip that tag; close it to retry.
   report_failure:
     name: Report failure
     needs: [resolve, prepare, checks, publish]
@@ -742,7 +742,7 @@ jobs:
             const run = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
             const body = CONFLICT
               ? `The patch stack does not apply to upstream \`${TAG}\`.\n\nConflicting commit and files: \`${CONFLICT}\`\n\nRebase the patch branch onto upstream so it applies, then close this issue to retry. Run: ${run}`
-              : `Building upstream \`${TAG}\` with the patch failed. Run: ${run}\n\nClose this issue to let scheduled runs retry it.`;
+              : `Building upstream \`${TAG}\` with the patch failed. Run: ${run}\n\nClose this issue to let runs without a tag input retry it.`;
             try {
               const { data } = await github.rest.search.issuesAndPullRequests({
                 q: `repo:${context.repo.owner}/${context.repo.repo} is:issue is:open in:title "${title}"`,

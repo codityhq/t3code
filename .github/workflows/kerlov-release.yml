@@ -400,7 +400,9 @@ jobs:
       rust_target: aarch64-apple-darwin
       resource_key: darwin-arm64
       cli_archive: true
-      launch_check: true
+      # On a dispatch's own Mac the launch check would share that user's Electron profile, and a
+      # running T3 Code there holds its single-instance lock; the check then fails on a good build.
+      launch_check: ${{ !inputs.mac_arm64_runner }}
       save_pnpm_store: false
 
   desktop_mac_x64:

@@ -302,8 +302,12 @@ jobs:
       - name: Setup dependencies
         uses: ./.github/actions/setup-ci-deps
 
-      - name: Typecheck patched packages
-        run: vp run --filter @t3tools/source-control-kerlov --filter @t3tools/shared --filter @t3tools/client-runtime --filter t3 --filter @t3tools/web typecheck
+      # As ci.yml: packages no longer carry their own typecheck script, so check the whole tree.
+      - name: Format, lint and typecheck
+        run: vp run check
+
+      - name: Check translation catalogs
+        run: vp run i18n:check
 
       - name: Test the Kerlov provider
         run: vp run --filter @t3tools/source-control-kerlov test
